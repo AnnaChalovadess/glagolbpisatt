@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Разбор спрягаемого глагола по схеме</title>
+<meta name="claude:search" content="Вводишь любое русское предложение и сразу получаешь морфологический разбор спрягаемых глаголов в нём по вузовской схеме: знаменательная часть речи, начальная форма, спряжение, вид, переходность, залог, наклонение, время, лицо. Разбор строится автоматически с помощью Claude.">
+<style>
+:root{--bg:#f7f2ec;--cd:#fff;--tx:#2a211b;--ac:#9a4a1f;--bd:#e0d4c6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1e1814;--cd:#2a221c;--tx:#f0e8df;--ac:#e0a074;--bd:#4a3d33;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1e1814;--cd:#2a221c;--tx:#f0e8df;--ac:#e0a074;--bd:#4a3d33;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 Georgia,"PT Serif",serif}
+main{max-width:780px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.55rem;margin:.2em 0}.sub{margin:0 0 14px;opacity:.8}
+.c{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin:12px 0}
+h2{font-size:1.05rem;margin:0 0 8px;color:var(--ac)}
+textarea,input{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;width:100%;box-sizing:border-box}
+button{font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:8px 14px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--ac)}button.p{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+button:disabled{opacity:.6;cursor:wait}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+pre{white-space:pre-wrap;font:inherit;margin:0}
+.ex button{font-size:.9rem}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Разбор спрягаемого глагола по схеме</h1>
+<p class="sub">Введите любое предложение — получите разбор спрягаемых глаголов в нём по пяти шагам схемы.</p>
+<div class="c">
+<textarea id="s" rows="3" placeholder="Например: Если бы вы встали пораньше, мы бы успели на поезд."></textarea>
+<div class="f" style="margin-top:8px"><input id="w" type="text" placeholder="Необязательно: разобрать только это слово (например, успели)"></div>
+<div class="row"><button class="p" id="go">Разобрать</button><button id="cp" hidden>Скопировать</button></div>
+<div class="row ex" id="ex"></div>
+</div>
+<p id="no" class="sub" hidden>Разбор выполняет Claude, но на этой странице он сейчас недоступен. Откройте страницу в приложении Claude и разрешите доступ.</p>
+<div class="c" id="rs" hidden><h2>Разбор</h2><pre id="rt"></pre></div>
+<script>
+const $=s=>document.querySelector(s);
+const SCHEME='Схема морфологического анализа спрягаемого глагола: 1. Доказать, что это знаменательная часть речи. 2. Доказать, что это глагол, указав частеречное значение, морфологические признаки и синтаксические особенности. 3. Назвать начальную форму, указать спряжение и класс глагола. 4. Охарактеризовать общеглагольные категории: а) ГК вида; б) переходность, возвратность; ГК залога (по концепции РГ-80). 5. Охарактеризовать ГК спрягаемых форм: а) ГК наклонения; б) ГК времени; в) ГК лица.';
+const SAMPLE='Образец (формат и глубина): Добавил – 1. Знаменательная часть речи, т.к. выполняет номинативную функцию, морфологически изменяется, является членом предложения, имеет морфемный состав, ударно в речи. 2. Это глагол: а) имеет общекатегориальное значение процессуальности, можно задать вопрос «что сделал кондитер?»; б) обладает специфическими глагольными категориями вида, залога, наклонения и времени; в) в предложении является сказуемым (типичная для глагола функция). 3. Н.Ф. – добавить. 2 спряжение (окончание безударное, в инфинитиве -ить: добавлю, добавишь, добавят). 4 продуктивный класс, чередование и // в’. 4. а) Глагол СВ: в значении есть указание на внутренний предел действия (результат), нет формы настоящего времени, не сочетается с фазовыми глаголами, образует простое будущее добавит. Видовая пара добавить – добавлять. б) Глагол переходный (добавил сливки – вин. п. без предлога), невозвратный. Залог по РГ-80 действительный: субъект кондитер выражен существительным в им. п. и является подлежащим. 5. а) Наклонение – изъявительное, т.к. обозначает реальное действие, протекающее во времени; выражено формой прошедшего времени. Употребление прямое. б) Время прошедшее: форма образована от основы инфинитива добави- + суффикс -л-; действие совершилось до момента речи, время абсолютное. Употребление прямое, т.к. форма и значение совпадают. в) Глагол не имеет ГК лица, т.к. это форма прошедшего времени; ед. ч., м. р., способ выражения – нулевое окончание.';
+const EX=['Если бы вы встали пораньше, мы бы успели на поезд.','Подожди, зайди с другой руки.','А он возьми да и приди!','Кондитер добавил сливки.'];
+EX.forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{$('#s').value=t;$('#w').value=''};$('#ex').append(b)});
+let SMP=null;
+try{if(window.claude&&claude.use)claude.use('sample').then(s=>{SMP=s;if(!s)$('#no').hidden=false}).catch(()=>{$('#no').hidden=false})}catch(e){$('#no').hidden=false}
+$('#go').onclick=async()=>{const t=$('#s').value.trim();if(!t)return;
+ if(!SMP){$('#no').hidden=false;return}
+ const w=$('#w').value.trim(),b=$('#go');b.disabled=true;$('#rs').hidden=false;$('#cp').hidden=true;$('#rt').textContent='Идёт разбор…';
+ const q=`Ты преподаватель морфологии современного русского языка в вузе. Предложение: «${t}».\n${w?`Разбери только слово «${w}».`:'Найди в предложении все спрягаемые формы глагола (включая формы с частицей бы и аналитические формы повелительного наклонения) и разбери каждую отдельно.'}\n\n${SCHEME}\n\n${SAMPLE}\n\nТребования: строго пять шагов схемы в такой же последовательности и в таком же стиле, как в образце, с доказательствами в каждом пункте. Залог — по РГ-80; обязательно укажи переходность и возвратность. Спряжение обоснуй (ударность окончания, инфинитив, исключения), обрати внимание на разноспрягаемые глаголы. Если форма употреблена в переносном значении (например, сослагательная форма в значении просьбы, повелительная в значении прошедшего), укажи это и объясни. Инфинитивы, причастия и деепричастия не разбирай, только назови их одной строкой в конце. Если спрягаемых форм нет, так и скажи. Не добавляй вступлений, сразу давай разбор.`;
+ try{const r=await SMP(q,{modelTier:'default',cache:false,onText:({text})=>{$('#rt').textContent=text}});$('#rt').textContent=r.text;$('#cp').hidden=false}
+ catch(e){$('#rt').textContent=e&&e.code=='not_granted'?'Доступ к Claude не предоставлен.':'Не удалось получить разбор. Попробуйте ещё раз.'}
+ b.disabled=false};
+$('#cp').onclick=()=>{const t=$('#rt').textContent;try{navigator.clipboard.writeText(t).then(()=>{$('#cp').textContent='Скопировано'})}catch(e){}};
+</script></main></body></html>
